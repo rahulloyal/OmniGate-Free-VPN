@@ -1,0 +1,82 @@
+{
+  "name": "omnigate-vpn",
+  "version": "1.0.0",
+  "description": "Unlimited free multi-country Windows VPN desktop app powered by sing-box and OpenVPN",
+  "main": "src/main/main.js",
+  "author": "OmniGate",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.omnigate.freevpn",
+    "productName": "OmniGate VPN",
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "src/main/elevatedRunner.js"
+    ],
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "!tests/**",
+      "!bin/**"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "shortcutName": "OmniGate VPN"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "flag-icons": "^7.5.0",
+    "ws": "^8.20.0"
+  }
+}

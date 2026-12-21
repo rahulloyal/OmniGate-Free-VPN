@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>OmniGate VPN — Unlimited Free VPN</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand" title="OmniGate Free VPN">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+          <defs>
+            <linearGradient id="brandGrad" x1="8" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3B82F6" />
+              <stop offset="100%" stop-color="#1449D6" />
+            </linearGradient>
+          </defs>
+          <path d="M20 3L6 8.8v10.1c0 9.1 5.9 16.5 14 18.6 8.1-2.1 14-9.5 14-18.6V8.8L20 3z" fill="url(#brandGrad)" />
+          <path d="M14.2 13.5v8.2c0 3.2 2.6 5.8 5.8 5.8s5.8-2.6 5.8-5.8v-8.2h-3.1v8.1c0 1.5-1.2 2.7-2.7 2.7s-2.7-1.2-2.7-2.7v-8.1h-3.1z" fill="#FFFFFF" />
+        </svg>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="vpn" id="nav-vpn">
+          <span class="nav-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L4 5.4v5.7c0 5.3 3.4 9.7 8 10.9 4.6-1.2 8-5.6 8-10.9V5.4L12 2zm0 2.2l6 2.5v4.4c0 4.2-2.6 7.7-6 8.8-3.4-1.1-6-4.6-6-8.8V6.7l6-2.5z" />
+            </svg>
+            <span class="nav-status-dot disconnected" id="nav-status-dot"></span>
+          </span>
+          <span class="nav-label">VPN</span>
+        </button>
+
+        <button class="nav-item" data-tab="control" id="nav-control">
+          <span class="nav-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
+            </svg>
+          </span>
+          <span class="nav-label">Control</span>
+        </button>
+
+        <button class="nav-item" data-tab="settings" id="nav-settings">
+          <span class="nav-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="unlimited-badge" title="No data cap or bandwidth limit">∞ FREE</span>
+      </div>
+    </aside>
+
+    <!-- Main Center Workspace -->
+    <main class="center-area">
+      <!-- Top Window Drag Strip -->
+      <div class="drag-strip"></div>
+
+      <!-- TAB 1: VPN CONNECTION VIEW -->
+      <section class="tab-panel active" id="tab-vpn">
+        <div class="dot-matrix-bg" aria-hidden="true"></div>
+
+        <div class="hero-stage">
+          <!-- Outer Hexagon Aura + Inner Shield -->
+          <div class="shield-container disconnected" id="shield-container">
+            <svg class="shield-aura" width="210" height="224" viewBox="0 0 210 224" fill="none">
+              <path d="M94 6.5a22 22 0 0 1 22 0l72 41.6A22 22 0 0 1 199 67.2v89.6a22 22 0 0 1-11 19.1l-72 41.6a22 22 0 0 1-22 0l-72-41.6a22 22 0 0 1-11-19.1V67.2a22 22 0 0 1 11-19.1L94 6.5z" fill="currentColor" />
+            </svg>
+            <svg class="shield-body" width="156" height="178" viewBox="0 0 156 178" fill="none">
+              <defs>
+                <linearGradient id="shieldIdle" x1="20" y1="10" x2="136" y2="170" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8795AD" />
+                  <stop offset="100%" stop-color="#586985" />
+                </linearGradient>
+                <linearGradient id="shieldActive" x1="20" y1="10" x2="136" y2="170" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3B82F6" />
+                  <stop offset="100%" stop-color="#1449D6" />
+                </linearGradient>
+              </defs>
+              <path class="shield-path" d="M78 4L14 31v44c0 45.2 27.6 83.2 64 98 36.4-14.8 64-52.8 64-98V31L78 4z" />
+            </svg>
+
+            <button class="connect-circle-btn" id="connect-btn" title="Connect / Disconnect VPN">
+              <!-- Play Icon -->
+              <svg class="icon-play" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+              </svg>
+              <!-- Stop Icon -->
+              <svg class="icon-stop" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="6" width="12" height="12" rx="2.5" />
+              </svg>
+              <!-- Spinner Icon -->
+              <span class="icon-spinner"></span>
+            </button>
+          </div>
+
+          <div class="timer-display" id="timer-display">00:00:00</div>
+
+          <div class="status-row">
+            <span class="status-dot disconnected" id="status-dot"></span>
+            <span class="status-text" id="status-text">Not connected</span>
+          </div>
+
+          <div class="ip-row" id="ip-row" title="Click to re-check public IP">
+            <img class="ip-flag" id="ip-flag" src="" alt="" />
+            <span class="ip-address" id="ip-address">Checking IP...</span>
+          </div>
+
+          <div class="live-stats-pill" id="live-stats-pill">
+            <span id="stat-down">↓ 0 KB/s</span>
+            <span class="sep">•</span>
+            <span id="stat-up">↑ 0 KB/s</span>
+            <span class="sep">•</span>
+            <span id="stat-total">0 MB / ∞</span>
+          </div>
+
+          <button class="selected-country-pill" id="selected-country-pill" title="Selected VPN Country">
+            <img class="pill-flag" id="pill-flag" src="" alt="" />
+            <span class="pill-name" id="pill-name">United States</span>
+            <span class="pill-mode-badge" id="pill-mode-badge">TUN</span>
+          </button>
+
+          <div class="error-banner" id="error-banner" hidden></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FULL CONTROL CENTER (Nodes, Speed, Custom Import, Logs) -->
+      <section class="tab-panel" id="tab-control">
+        <div class="panel-scroll">
+          <div class="panel-header">
+            <div>
+              <h2>Control Center</h2>
+              <p class="sub">Pick exact servers, import custom configs, and inspect live traffic with zero data limits.</p>
+            </div>
+            <span class="pill-unlimited">∞ No Bandwidth / MB Cap</span>
+          </div>
+
+          <!-- Traffic & Tunnel Summary -->
+          <div class="control-cards">
+            <div class="stat-card">
+              <div class="stat-label">Active Engine</div>
+              <div class="stat-val" id="ctrl-engine">Standby</div>
+              <div class="stat-sub" id="ctrl-node">No active node</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Session Download</div>
+              <div class="stat-val" id="ctrl-down-total">0.00 MB</div>
+              <div class="stat-sub" id="ctrl-down-speed">0 KB/s</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Session Upload</div>
+              <div class="stat-val" id="ctrl-up-total">0.00 MB</div>
+              <div class="stat-sub" id="ctrl-up-speed">0 KB/s</div>
+            </div>
+          </div>
+
+          <!-- Servers in Selected Country -->
+          <div class="section-box">
+            <div class="section-box-head">
+              <h3>Servers in <span id="ctrl-country-title">United States</span></h3>
+              <button class="btn-secondary btn-sm" id="btn-reload-nodes">Reload Nodes</button>
+            </div>
+            <div class="node-table" id="ctrl-node-list">
+              <div class="empty-msg">Loading nodes...</div>
+            </div>
+          </div>
+
+          <!-- Custom Config / Subscription Import -->
+          <div class="section-box">
+            <div class="section-box-head">
+              <h3>Import Custom Configs / Subscription</h3>
+            </div>
+            <p class="hint">Paste <code>vless://</code>, <code>vmess://</code>, <code>trojan://</code>, <code>ss://</code>, <code>hy2://</code>, <code>tuic://</code>, an <code>.ovpn</code> file, or a subscription URL.</p>
+            <textarea id="import-textarea" rows="3" placeholder="Paste VPN URI, .ovpn contents, or https://... subscription URL"></textarea>
+            <div class="import-actions">
+              <select id="import-country-select"></select>
+              <button class="btn-primary" id="btn-import-custom">Add Custom Nodes</button>
+            </div>
+            <div class="custom-list" id="custom-nodes-list"></div>
+          </div>
+
+          <!-- Live Engine Logs -->
+          <div class="section-box">
+            <div class="section-box-head">
+              <h3>Live Engine Logs</h3>
+              <button class="btn-secondary btn-sm" id="btn-clear-logs">Clear</button>
+            </div>
+            <pre class="log-console" id="log-console"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SETTINGS -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="panel-scroll">
+          <div class="panel-header">
+            <div>
+              <h2>Settings &amp; Tunnel Control</h2>
+              <p class="sub">Configure how your laptop routes traffic through free global VPN tunnels.</p>
+            </div>
+          </div>
+
+          <div class="section-box">
+            <h3>Tunnel Mode</h3>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">System Routing Mode</div>
+                <div class="setting-desc"><b>Full VPN (TUN)</b> routes every Windows app &amp; game (requests Admin permission once per session). <b>System Proxy</b> routes browsers &amp; proxy-aware apps with zero Admin prompt.</div>
+              </div>
+              <select id="set-tunnel-mode">
+                <option value="tun">Full VPN (TUN Mode)</option>
+                <option value="proxy">System Proxy (No UAC)</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">VPN Engine Preference</div>
+                <div class="setting-desc">Choose between multi-protocol <b>sing-box</b> (VLESS/Hysteria2/VMess/SS) or classic <b>OpenVPN</b> (VPNGate).</div>
+              </div>
+              <select id="set-engine-pref">
+                <option value="auto">Auto (Best Available)</option>
+                <option value="singbox">sing-box (V2Ray / Hysteria2)</option>
+                <option value="openvpn">OpenVPN (VPNGate / .ovpn)</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Encrypted DNS Server</div>
+                <div class="setting-desc">DNS queries inside the tunnel use DNS-over-HTTPS to prevent ISP leaks.</div>
+              </div>
+              <select id="set-dns">
+                <option value="1.1.1.1">Cloudflare (1.1.1.1)</option>
+                <option value="8.8.8.8">Google (8.8.8.8)</option>
+                <option value="9.9.9.9">Quad9 (9.9.9.9)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-box">
+            <h3>Network &amp; Behavior</h3>
+            <label class="toggle-row">
+              <div>
+                <div class="setting-title">Bypass Local Network (LAN)</div>
+                <div class="setting-desc">Keep local printers, router (192.168.x.x), and LAN devices directly reachable.</div>
+              </div>
+              <input type="checkbox" id="set-bypass-lan" />
+            </label>
+
+            <label class="toggle-row">
+              <div>
+                <div class="setting-title">Strict Tunnel Routing (Kill Switch)</div>
+                <div class="setting-desc">Ensure all non-LAN traffic routes strictly through the VPN outbound while active.</div>
+              </div>
+              <input type="checkbox" id="set-kill-switch" />
+            </label>
+
+            <label class="toggle-row">
+              <div>
+                <div class="setting-title">Minimize to System Tray on Close</div>
+                <div class="setting-desc">Keep VPN running quietly in the taskbar tray when closing the window.</div>
+              </div>
+              <input type="checkbox" id="set-tray" />
+            </label>
+          </div>
+
+          <div class="section-box">
+            <h3>System Diagnostics</h3>
+            <div class="diag-grid" id="diag-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Locations Drawer -->
+    <aside class="locations-panel">
+      <div class="window-controls">
+        <button class="win-btn" id="btn-min" title="Minimize">
+          <svg width="12" height="12" viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.4" /></svg>
+        </button>
+        <button class="win-btn close" id="btn-close" title="Close">
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+
+      <div class="search-box">
+        <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <input type="text" id="country-search" placeholder="Search country (USA, Ukraine, Russia, China...)" />
+      </div>
+
+      <div class="filter-pills">
+        <button class="filter-chip active" data-filter="all">#Unlimited</button>
+        <button class="filter-chip" data-filter="singbox">#HighSpeed</button>
+        <button class="filter-chip" data-filter="openvpn">#OpenVPN</button>
+      </div>
+
+      <!-- Featured Royal-Blue Unlimited Card -->
+      <div class="promo-card">
+        <div class="promo-title">Unlimited Free VPN</div>
+        <div class="promo-desc">No bandwidth limit. No MB cap. 60+ global countries with full local control.</div>
+        <button class="promo-btn" id="btn-refresh-catalog">Refresh Free Nodes</button>
+      </div>
+
+      <div class="locations-scroll" id="locations-list">
+        <div class="loading-list">Loading global servers...</div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
