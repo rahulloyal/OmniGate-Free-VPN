@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build & release artifacts (generated via `npm run build`)
+dist/
+build/
+
+# Large / third-party runtime binaries (fetched via `npm run setup`)
+bin/*.exe
+bin/*.dll
+!bin/.gitkeep
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment & local IDE files
+.env
+.env.*
+.vscode/
+.idea/

@@ -8,6 +8,8 @@
   "type": "commonjs",
   "scripts": {
     "start": "electron .",
+    "setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-bins.ps1",
+    "build:helper": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe /nologo /optimize+ /out:bin\\omnigate-helper.exe src\\helper\\OmniGateHelper.cs",
     "test": "node --test tests/*.test.js",
     "build": "electron-builder --win"
   },
